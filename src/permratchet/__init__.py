@@ -28,23 +28,31 @@ def _parse(text: str) -> tuple[dict, bool]:
     scopes = {}
     has_block = False
     in_block = False
+    block_indent = 0
     for raw in text.splitlines():
         s = raw.strip()
         if re.match(r"^permissions\s*:", s):
             has_block = True
             val = s.split(":", 1)[1].strip()
-            if val and val != "{}":
+            if val.startswith("{") and val.endswith("}"):
+                for m in re.finditer(r"([\w-]+)\s*:\s*(\w+)", val):
+                    scopes[m.group(1)] = m.group(2)
+                in_block = False
+            elif val and val != "{}":
                 scopes["*"] = val
                 in_block = False
             else:
                 in_block = True
+                block_indent = len(raw) - len(raw.lstrip())
             continue
         if in_block:
-            m = re.match(r"^([\w-]+)\s*:\s*(\w+)", s)
-            if m:
-                scopes[m.group(1)] = m.group(2)
-            elif s and not s.startswith("#"):
+            indent = len(raw) - len(raw.lstrip())
+            if indent <= block_indent and s and not s.startswith("#"):
                 in_block = False
+            else:
+                m = re.match(r"^([\w-]+)\s*:\s*(\w+)", s)
+                if m:
+                    scopes[m.group(1)] = m.group(2)
     return scopes, has_block
 
 
