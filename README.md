@@ -6,19 +6,19 @@
 
 ```bash
 cd permratchet
-python -m pip install -e .
+python -m pip install "permratchet @ git+https://github.com/xuange-hu/permratchet@v1"
 python -m permratchet --before config/before.yml --after config/after.yml
 python -m permratchet --before config/before.yml --after config/after.yml --format json
 python -m permratchet --before config/before.yml --after config/after.yml --fail-on critical
 ```
 
-第一条命令节选输出：
+第一条命令输出：
 
 ```text
 permratchet report
-  scanned   : 7
-  findings  : 3
-  [critical  ] PR001 after.yml:2 write-all introduced
+  scanned   : 5
+  findings  : 1
+  [critical] PR001 after.yml:1 write-all introduced
              evidence: permissions: write-all
 ```
 
