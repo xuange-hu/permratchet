@@ -1,5 +1,8 @@
 # permratchet
 
+
+[![ci](https://github.com/xuange-hu/permratchet/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/xuange-hu/permratchet/actions/workflows/ci.yml) [![v1](https://img.shields.io/badge/tag-v1-blue)](https://github.com/xuange-hu/permratchet/releases/tag/v1)
+
 **上一次还是 `permissions: contents: read`，这次变成了 `write-all`——permratchet 比较两个版本的工作流，找出权限往回退的每一步。** 零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带可复核证据。
 
 ## 三步跑通
